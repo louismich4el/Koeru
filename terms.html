@@ -5,256 +5,190 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>KOERU - Terms</title>
-
 <link rel="icon" type="image/png" href="/images/Koeru2.png">
+<meta name="theme-color" content="#08080a">
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    scroll-behavior:smooth;
+:root{
+  --bg:#08080a;--surface:#101013;--surface-2:#15151a;
+  --line:#23232a;--line-strong:#34343d;
+  --text:#f4f4f5;--muted:#9a9aa6;--soft:#c9c9d1;--good:#8fd9a8;
+  --maxw:1160px;
 }
-
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{
-    background:#000;
-    color:white;
-    font-family:'Poppins',sans-serif;
-    overflow-x:hidden;
+  background:var(--bg);color:var(--text);
+  font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
 }
-
 body::before{
-    content:'';
-    position:fixed;
-    inset:0;
-    background:
-    radial-gradient(circle at 20% 20%, rgba(255,255,255,0.08), transparent 30%),
-    radial-gradient(circle at 80% 20%, rgba(255,255,255,0.06), transparent 30%),
-    radial-gradient(circle at 50% 80%, rgba(255,255,255,0.05), transparent 35%);
-    z-index:-1;
+  content:'';position:fixed;inset:0;z-index:-1;
+  background:radial-gradient(ellipse 60% 40% at 75% 0%, rgba(255,255,255,.06), transparent 70%);
 }
+a{color:inherit}
+:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* NAVBAR */
-
-.navbar{
-    width:90%;
-    max-width:1100px;
-    margin:20px auto;
-    background:#0a0a0a;
-    border:1px solid #111;
-    border-radius:20px;
-    padding:14px 30px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
+/* NAV */
+.nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(8,8,10,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
 }
-
-.logo{
-    display:flex;
-    align-items:center;
-    gap:10px;
+.nav-inner{
+  max-width:var(--maxw);margin:0 auto;padding:14px 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
 }
-
-.logo img{
-    width:34px;
-    height:34px;
-}
-
-.logo span{
-    font-weight:700;
-    font-size:18px;
-}
-
-.nav-links{
-    display:flex;
-    gap:30px;
-}
-
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:17px;letter-spacing:.02em}
+.brand img{width:30px;height:30px;border-radius:7px}
+.nav-links{display:flex;align-items:center;gap:6px}
 .nav-links a{
-    color:#bdbdbd;
-    text-decoration:none;
-    transition:0.2s;
+  color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;
+  padding:8px 14px;border-radius:8px;transition:color .2s,background .2s;
+}
+.nav-links a:hover,.nav-links a[aria-current]{color:var(--text);background:var(--surface-2)}
+
+/* PAGE */
+.page{max-width:var(--maxw);margin:0 auto;padding:72px 24px 40px}
+.page-head{max-width:640px;margin-bottom:56px}
+.page-head h1{font-size:clamp(36px,5vw,56px);font-weight:800;letter-spacing:-.03em;line-height:1.08}
+.page-head p{margin-top:16px;color:var(--muted);font-size:17px}
+
+.layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:64px;align-items:start}
+.toc{position:sticky;top:96px;display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.toc a{
+  padding:8px 16px;margin-left:-1px;border-left:1px solid transparent;
+  color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;
+  transition:color .2s,border-color .2s;
+}
+.toc a:hover{color:var(--text);border-left-color:#fff}
+
+.doc{max-width:720px}
+.doc section{padding:0 0 44px;margin-bottom:44px;border-bottom:1px solid var(--line)}
+.doc section:last-child{border-bottom:0;margin-bottom:0}
+.doc h2{font-size:24px;font-weight:700;letter-spacing:-.015em;margin-bottom:18px}
+.doc p{color:var(--soft);font-size:16px;line-height:1.8}
+.doc ul{list-style:none}
+.doc li{
+  position:relative;padding-left:28px;margin-bottom:14px;
+  color:var(--soft);font-size:16px;line-height:1.7;
+}
+.doc li::before{
+  content:'';position:absolute;left:3px;top:7px;width:6px;height:11px;
+  border:solid var(--good);border-width:0 2px 2px 0;transform:rotate(45deg) scale(.8);
 }
 
-.nav-links a:hover{
-    color:white;
+/* FOOTER */
+footer{border-top:1px solid var(--line);margin-top:56px}
+.foot{
+  max-width:var(--maxw);margin:0 auto;padding:36px 24px;
+  display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;
+  color:var(--muted);font-size:14px;
 }
+.foot nav{display:flex;gap:22px}
+.foot a{text-decoration:none;transition:color .2s}
+.foot a:hover{color:var(--text)}
 
-/* MAIN */
-
-.container{
-    max-width:1000px;
-    margin:auto;
-    padding:80px 20px;
+@media(max-width:860px){
+  .page{padding-top:48px}
+  .layout{grid-template-columns:1fr;gap:32px}
+  .toc{position:static;flex-direction:row;flex-wrap:wrap;gap:6px;border:0}
+  .toc a{border:1px solid var(--line);border-radius:999px;padding:6px 14px;margin:0}
+  .toc a:hover{border-color:#fff}
 }
-
-.hero{
-    text-align:center;
-    margin-bottom:50px;
+@media(max-width:560px){
+  .nav-links a:not([aria-current]):not(:last-child){display:none}
 }
-
-.hero img{
-    width:220px;
-    margin-bottom:25px;
-}
-
-.hero h1{
-    font-size:60px;
-    font-weight:800;
-    text-shadow:0 0 15px rgba(255,255,255,0.55);
-}
-
-.hero p{
-    margin-top:10px;
-    color:#888;
-    font-size:18px;
-}
-
-/* CARD */
-
-.terms-card{
-    background:#0a0a0a;
-    border:1px solid #111;
-    border-radius:24px;
-    padding:40px;
-}
-
-.section{
-    margin-bottom:35px;
-}
-
-.section h2{
-    font-size:28px;
-    margin-bottom:18px;
-}
-
-.section ul{
-    list-style:none;
-}
-
-.section li{
-    margin-bottom:14px;
-    color:#d0d0d0;
-}
-
-.section p{
-    color:#d0d0d0;
-    line-height:1.8;
-}
-
-.divider{
-    height:1px;
-    background:#111;
-    margin:30px 0;
-}
-
-.footer{
-    margin-top:60px;
-    text-align:center;
-    padding:30px;
-    color:#666;
-    border-top:1px solid #111;
-}
-
-/* MOBILE */
-
-@media(max-width:768px){
-
-.hero h1{
-    font-size:42px;
-}
-
-.nav-links{
-    gap:15px;
-    font-size:14px;
-}
-
-.terms-card{
-    padding:25px;
-}
-
-}
-
 </style>
 </head>
 <body>
 
-<div class="navbar">
-    <div class="logo">
-        <img src="/images/Koeru2.png">
-        <span>KOERU</span>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <img src="/images/Koeru2.png" alt="">
+      <span>KOERU</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="terms.html" aria-current="page">Terms</a>
+      <a href="https://discord.gg/DyrCsxGrHZ">Discord</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+
+  <div class="page-head">
+    <h1>Terms &amp; Conditions</h1>
+    <p>By using KOERU products, you agree to the following rules.</p>
+  </div>
+
+  <div class="layout">
+    <nav class="toc" aria-label="On this page">
+      <a href="#usage">Usage rules</a>
+      <a href="#refunds">Refund policy</a>
+      <a href="#copyright">Copyright</a>
+      <a href="#liability">Liability</a>
+    </nav>
+
+    <div class="doc">
+
+      <section id="usage">
+        <h2>Usage Rules</h2>
+        <ul>
+          <li>Sharing or leaking keys is strictly prohibited.</li>
+          <li>Shared keys may be revoked permanently.</li>
+          <li>Reselling is prohibited unless officially verified by KOERU.</li>
+          <li>Claiming KOERU products as your own is prohibited.</li>
+          <li>Reverse engineering, deobfuscation, or dumping is prohibited.</li>
+          <li>Environment loggers or bypass attempts are prohibited.</li>
+        </ul>
+      </section>
+
+      <section id="refunds">
+        <h2>Refund Policy</h2>
+        <p>
+          All purchases are final. KOERU does not provide refunds,
+          chargebacks, or payment reversals under any circumstances.
+        </p>
+      </section>
+
+      <section id="copyright">
+        <h2>Copyright</h2>
+        <p>
+          All KOERU products, scripts, designs, branding, and systems
+          are protected under copyright law.
+        </p>
+      </section>
+
+      <section id="liability">
+        <h2>Liability</h2>
+        <p>
+          KOERU products are provided as-is. We are not responsible
+          for misuse, damages, bans, or third-party actions.
+        </p>
+      </section>
+
     </div>
+  </div>
+</main>
 
-    <div class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="index.html#pricing">Pricing</a>
-        <a href="terms.html">Terms</a>
-        <a href="https://discord.gg/DyrCsxGrHZ">Discord</a>
-    </div>
-</div>
-
-<div class="container">
-
-    <div class="hero">
-        <img src="/images/Koeru3.png">
-        <h1>Terms & Conditions</h1>
-        <p>By using KOERU products, you agree to the following rules.</p>
-    </div>
-
-    <div class="terms-card">
-
-        <div class="section">
-            <h2>Usage Rules</h2>
-            <ul>
-                <li>✓ Sharing or leaking keys is strictly prohibited.</li>
-                <li>✓ Shared keys may be revoked permanently.</li>
-                <li>✓ Reselling is prohibited unless officially verified by KOERU.</li>
-                <li>✓ Claiming KOERU products as your own is prohibited.</li>
-                <li>✓ Reverse engineering, deobfuscation, or dumping is prohibited.</li>
-                <li>✓ Environment loggers or bypass attempts are prohibited.</li>
-            </ul>
-        </div>
-
-        <div class="divider"></div>
-
-        <div class="section">
-            <h2>Refund Policy</h2>
-            <p>
-                All purchases are final. KOERU does not provide refunds,
-                chargebacks, or payment reversals under any circumstances.
-            </p>
-        </div>
-
-        <div class="divider"></div>
-
-        <div class="section">
-            <h2>Copyright</h2>
-            <p>
-                All KOERU products, scripts, designs, branding, and systems
-                are protected under copyright law.
-            </p>
-        </div>
-
-        <div class="divider"></div>
-
-        <div class="section">
-            <h2>Liability</h2>
-            <p>
-                KOERU products are provided as-is. We are not responsible
-                for misuse, damages, bans, or third-party actions.
-            </p>
-        </div>
-
-    </div>
-
-</div>
-
-<div class="footer">
-    © 2026 KOERU. All rights reserved.
-</div>
+<footer>
+  <div class="foot">
+    <span>&copy; 2026 KOERU. All rights reserved.</span>
+    <nav aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="https://discord.gg/DyrCsxGrHZ">Discord</a>
+    </nav>
+  </div>
+</footer>
 
 </body>
 </html>
