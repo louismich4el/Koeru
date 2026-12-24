@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>KOERU</title>
+<title>KOERU - Christmas Sale</title>
 
 <link rel="canonical" href="https://koeru.xyz/">
 <link rel="icon" type="image/png" href="https://koeru.xyz/images/Koeru2.png">
@@ -12,13 +12,13 @@
 <!-- Discord / social embed -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="KOERU">
-<meta property="og:description" content="Surpass your limits NOW!">
+<meta property="og:description" content="Christmas Sale: 12 months for just $50. Ends January 1!">
 <meta property="og:url" content="https://koeru.xyz/">
 <meta property="og:image" content="https://koeru.xyz/images/Koeru2.png?v=4">
 <meta property="og:image:type" content="image/png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="KOERU">
-<meta name="twitter:description" content="Surpass your limits NOW!">
+<meta name="twitter:description" content="Christmas Sale: 12 months for just $50. Ends January 1!">
 <meta name="twitter:image" content="https://koeru.xyz/images/Koeru2.png?v=4">
 <meta name="theme-color" content="#08080a">
 <script>(function(r){if(!matchMedia("(prefers-reduced-motion: reduce)").matches)r.classList.add("anim");if(window.CSS&&CSS.registerProperty)r.classList.add("ring")})(document.documentElement)</script>
@@ -331,12 +331,92 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 .cta > *{position:relative}
 .anim .cta::before{content:'';position:absolute;inset:-60%;background:conic-gradient(from 0deg,transparent 0 70%,rgba(255,255,255,.07) 85%,transparent);animation:rot 16s linear infinite}
 @keyframes rot{to{transform:rotate(360deg)}}
+
+/* XMAS:START */
+:root{--red:#e5384a;--red-d:#b4202f;--gold:#f6c453;--pine:#2f9e63}
+body::before{background:
+  radial-gradient(ellipse 55% 38% at 80% 0%,rgba(229,56,74,.13),transparent 70%),
+  radial-gradient(ellipse 50% 35% at 5% 35%,rgba(47,158,99,.10),transparent 70%)}
+.aurora span:nth-child(1){background:rgba(229,56,74,.12)}
+.aurora span:nth-child(2){background:rgba(47,158,99,.11)}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+
+.xmas-bar{position:relative;z-index:55;background:linear-gradient(90deg,#8f1c29,#c42d3f 45%,#1f6f48);border-bottom:1px solid rgba(255,255,255,.14)}
+.xmas-bar-inner{max-width:var(--maxw);margin:0 auto;padding:12px 24px 14px;display:flex;align-items:center;justify-content:center;gap:8px 22px;flex-wrap:wrap;font-size:14px;text-align:center}
+.xmas-badge{font-weight:800;letter-spacing:.06em;font-size:12px;background:rgba(0,0,0,.3);padding:4px 11px;border-radius:999px}
+.xmas-msg b{color:#fff}
+.xcount{font-variant-numeric:tabular-nums;font-weight:700;color:var(--gold)}
+.xmas-link{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.55);transition:border-color .2s}
+.xmas-link:hover{border-color:#fff}
+
+.lights{position:absolute;left:0;right:0;bottom:-10px;height:14px;display:flex;justify-content:space-around;pointer-events:none;z-index:2}
+.lights::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;background:rgba(255,255,255,.22)}
+.lights i{position:relative;top:1px;width:8px;height:12px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--c);box-shadow:0 0 10px 2px var(--c)}
+.anim .lights i{animation:twinkle 2s ease-in-out infinite;animation-delay:calc(var(--k)*.27s)}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.3}}
+/* XMAS:END */
+
+/* XMAS:START index */
+.hero h1 .w:last-child > span{background:linear-gradient(90deg,#fff,#ffd9a0 55%,#ff7a88);-webkit-background-clip:text;background-clip:text;color:transparent}
+.xmas-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;border:1px solid rgba(246,196,83,.45);
+  background:linear-gradient(90deg,rgba(229,56,74,.2),rgba(47,158,99,.15));color:#ffe9b0;font-size:13px;font-weight:700;text-decoration:none;
+  margin:0 10px 10px 0;transition:transform .25s,border-color .25s}
+.xmas-pill:hover{transform:translateY(-2px);border-color:var(--gold)}
+.hero .status{margin-bottom:10px}
+.hero p.lead strong{color:#fff}
+
+.plans{grid-template-columns:repeat(4,1fr);gap:18px;align-items:stretch}
+.plan{padding:28px 24px}
+.plan .tag{left:24px}
+.price b{font-size:46px}
+.plan.featured.xmas-plan{scale:1.045;border-color:var(--red);
+  background:linear-gradient(180deg,#221419,#120d10);
+  box-shadow:0 0 0 1px rgba(229,56,74,.3),0 30px 80px -25px rgba(229,56,74,.5)}
+.anim.ring .plan.featured.xmas-plan{
+  background:linear-gradient(180deg,#221419,#120d10) padding-box,
+    conic-gradient(from var(--ang),rgba(255,255,255,.1),var(--red) 20%,var(--gold) 38%,var(--pine) 58%,rgba(255,255,255,.1) 75%) border-box}
+.plan.xmas-plan .tag{background:linear-gradient(90deg,var(--red),#ff6b5b);color:#fff}
+.xmas-plan .sub s{color:var(--muted)}
+.xmas-plan .sub em{color:var(--gold)}
+.deal-end{margin-top:14px;padding:9px 12px;border-radius:10px;background:rgba(229,56,74,.12);border:1px dashed rgba(229,56,74,.55);font-size:13px;color:#ffd7db;line-height:1.5}
+.plan.featured.xmas-plan .btn{background:linear-gradient(90deg,var(--red),#ff6b5b);color:#fff}
+.plan.featured.xmas-plan .btn:hover{background:linear-gradient(90deg,#f04a5b,#ff7d6d);box-shadow:0 12px 30px -8px rgba(229,56,74,.6)}
+.plan.featured.xmas-plan .btn::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent)}
+
+.snow-ground{height:64px;line-height:0;margin-top:30px}
+.snow-ground svg{width:100%;height:100%;display:block}
+footer{margin-top:0}
+.foot-xmas{color:var(--gold)}
+
+@media(max-width:1100px){
+  .plans{grid-template-columns:repeat(2,1fr);max-width:none;margin:0}
+  .plan.featured.xmas-plan{grid-column:1/-1;scale:1;order:-1}
+  .plan.featured.xmas-plan ul{columns:2;column-gap:32px}
+  .plan.featured.xmas-plan li{break-inside:avoid}
+}
+@media(max-width:620px){
+  .plans{grid-template-columns:1fr;max-width:460px;margin:0 auto}
+  .plan.featured.xmas-plan ul{columns:1}
+}
+/* XMAS:END index */
 </style>
 </head>
 <body>
 <div class="progress"></div>
 <div class="aurora"><span></span><span></span></div>
 <div class="cursor-glow"></div>
+<!-- XMAS:START banner -->
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="xmas-bar">
+  <div class="xmas-bar-inner">
+    <span class="xmas-badge">&#127876; CHRISTMAS SALE</span>
+    <span class="xmas-msg"><b>12 months for just $50</b> &mdash; Christmas only. The $50 plan ends January 1.</span>
+    <span class="xcount">Ends January 1</span>
+    <a href="#pricing" class="xmas-link">Get the deal &rarr;</a>
+  </div>
+  <div class="lights" aria-hidden="true"></div>
+</div>
+<!-- XMAS:END -->
 
 <header class="nav">
   <div class="nav-inner">
@@ -360,12 +440,13 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 <section class="hero" style="padding-bottom:72px">
   <div class="wrap hero-grid">
     <div>
+      <a href="#pricing" class="xmas-pill intro" style="--d:0s">&#127873; Christmas sale &middot; 12 months for $50 &middot; ends Jan 1</a>
       <div class="status intro" style="--d:.05s"><i></i>Undetected &middot; Constantly updated</div>
       <h1 aria-label="Surpass your limits NOW!"><span class="w" aria-hidden="true"><span style="--i:0">Surpass</span></span> <span class="w" aria-hidden="true"><span style="--i:1">your</span></span> <span class="w" aria-hidden="true"><span style="--i:2">limits</span></span> <span class="w" aria-hidden="true"><span style="--i:3">NOW!</span></span></h1>
-      <p class="lead intro" style="--d:.5s">KOERU gives you full-access scripts with fast updates and priority support, starting at $8 a month.</p>
+      <p class="lead intro" style="--d:.5s">Full-access scripts with fast updates and priority support. <strong>Christmas sale: 12 months for just $50</strong>, until January 1.</p>
 
       <div class="hero-actions intro" style="--d:.62s">
-        <a href="https://koeru.sellhub.cx/product/Koeru/" class="btn btn-primary">Purchase</a>
+        <a href="https://koeru.sellhub.cx/product/Koeru/" class="btn btn-primary">Claim the $50 Deal</a>
         <a href="https://discord.gg/DyrCsxGrHZ" class="btn btn-ghost">Join Discord</a>
       </div>
 
@@ -437,8 +518,25 @@ footer{border-top:1px solid var(--line);margin-top:40px}
         <a href="https://koeru.sellhub.cx/product/Koeru/" class="btn">Purchase</a>
       </div>
 
-      <div class="plan featured reveal" style="--d:.12s">
-        <span class="tag">BEST VALUE</span>
+      <!-- XMAS:START plan -->
+      <div class="plan featured xmas-plan reveal" style="--d:.1s">
+        <span class="tag">&#127876; CHRISTMAS SALE</span>
+        <h3>12 Months</h3>
+        <div class="price"><b>$50</b><span>/ 12 months</span></div>
+        <p class="sub"><s>$96</s> if bought monthly &mdash; <em>save $46</em> (about $4.17 / month)</p>
+        <div class="deal-end">Christmas only. The $50 plan ends January 1.<br><span class="xcount">Ends January 1</span></div>
+        <ul style="margin-top:22px">
+          <li>Fast updates</li>
+          <li>ZO Samurai support</li>
+          <li>Priority support</li>
+          <li>Undetected</li>
+          <li>More games supported soon</li>
+        </ul>
+        <a href="https://koeru.sellhub.cx/product/Koeru/" class="btn">Claim Christmas Deal</a>
+      </div>
+      <!-- XMAS:END -->
+
+      <div class="plan reveal" style="--d:.2s">
         <h3>6 Months</h3>
         <div class="price"><b>$40</b><span>/ 6 months</span></div>
         <p class="sub"><em>+3 months free</em> &mdash; 9 months total</p>
@@ -452,7 +550,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
         <a href="https://koeru.sellhub.cx/product/Koeru/" class="btn">Purchase</a>
       </div>
 
-      <div class="plan reveal" style="--d:.24s">
+      <div class="plan reveal" style="--d:.3s">
         <h3>3 Months</h3>
         <div class="price"><b>$18</b><span>/ 3 months</span></div>
         <p class="sub"><em>+1 month free</em> &mdash; 4 months total</p>
@@ -468,7 +566,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 
     </div>
 
-    <p class="fineprint reveal">All purchases are final. Please read our <a href="terms.html">Terms &amp; Conditions</a> before buying.</p>
+    <p class="fineprint reveal">The $50 Christmas deal ends January 1. All purchases are final. Please read our <a href="terms.html">Terms &amp; Conditions</a> before buying.</p>
   </div>
 </section>
 
@@ -486,9 +584,13 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 
 </main>
 
+<!-- XMAS:START ground -->
+<div class="snow-ground" aria-hidden="true"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity=".03"/></linearGradient></defs><path d="M0 80V42c60-26 120-26 200-6s150 24 250 0 170-32 270-8 180 30 280 6 150-26 240-4 120 14 200 12V80z" fill="url(#sg)"/></svg></div>
+<!-- XMAS:END -->
 <footer>
   <div class="foot">
     <span>&copy; 2026 KOERU. All rights reserved.</span>
+    <span class="foot-xmas">&#10052; Happy holidays from KOERU</span>
     <nav aria-label="Footer">
       <a href="terms.html">Terms</a>
       <a href="https://discord.gg/DyrCsxGrHZ">Discord</a>
@@ -556,6 +658,62 @@ footer{border-top:1px solid var(--line);margin-top:40px}
     loop();
   }
 })();
+</script>
+
+<script>
+/* XMAS:START js */
+(function(){
+  var anim=document.documentElement.classList.contains('anim');
+
+  /* string lights */
+  var L=document.querySelector('.lights');
+  function lights(){
+    if(!L)return;var n=Math.max(8,Math.floor(innerWidth/38)),cols=['#ff5a6a','#ffd166','#4ade80','#60a5fa'],h='';
+    for(var i=0;i<n;i++)h+='<i style="--c:'+cols[i%4]+';--k:'+i+'"></i>';
+    L.innerHTML=h;
+  }
+  lights();
+
+  /* countdown to Jan 1 */
+  var end=new Date(2027,0,1,0,0,0).getTime();
+  function pad(n){return n<10?'0'+n:''+n}
+  function tick(){
+    var ms=end-Date.now(),els=document.querySelectorAll('.xcount'),t;
+    if(ms<=0){t='Sale ended';els.forEach(function(e){e.textContent=t});return false}
+    var s=Math.floor(ms/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);
+    t=d+'d '+pad(h)+'h '+pad(m)+'m '+pad(s%60)+'s';
+    els.forEach(function(e){e.textContent=t});return true;
+  }
+  if(tick())setInterval(tick,1000);
+
+  /* snowfall */
+  var c=document.getElementById('snow');if(!c)return;
+  var ctx=c.getContext('2d'),dpr=Math.min(window.devicePixelRatio||1,2),W,H,flakes=[],raf=0;
+  function size(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+  function make(){
+    var n=Math.round(Math.min(W/9,160));flakes=[];
+    for(var i=0;i<n;i++){var z=Math.random();
+      flakes.push({x:Math.random()*W,y:Math.random()*H,r:.9+z*2.6,v:.35+z*1.1,d:Math.random()*6.28,s:.4+Math.random()*.8,o:.3+z*.6});}
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);ctx.fillStyle='#fff';
+    for(var i=0;i<flakes.length;i++){var f=flakes[i];ctx.globalAlpha=f.o;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fill()}
+  }
+  function step(t){
+    var wind=Math.sin(t/6000)*.35;
+    for(var i=0;i<flakes.length;i++){
+      var f=flakes[i];f.y+=f.v;f.x+=Math.sin(t/1500*f.s+f.d)*.35*f.s+wind*f.r*.3;
+      if(f.y>H+6){f.y=-6;f.x=Math.random()*W}
+      if(f.x>W+6)f.x=-6;else if(f.x<-6)f.x=W+6;
+    }
+    draw();raf=requestAnimationFrame(step);
+  }
+  function start(){cancelAnimationFrame(raf);if(anim&&!document.hidden)raf=requestAnimationFrame(step);else draw()}
+  size();make();start();
+  var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){size();make();lights();start()},150)});
+  document.addEventListener('visibilitychange',start);
+})();
+/* XMAS:END js */
 </script>
 </body>
 </html>
