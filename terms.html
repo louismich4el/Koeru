@@ -135,11 +135,47 @@ footer{border-top:1px solid var(--line);margin-top:56px}
 
 .anim .doc li{opacity:0;transform:translateX(-10px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--n,0)*.08s + .2s)}
 .anim .doc section.in li{opacity:1;transform:none}
+
+/* XMAS:START */
+:root{--red:#e5384a;--red-d:#b4202f;--gold:#f6c453;--pine:#2f9e63}
+body::before{background:
+  radial-gradient(ellipse 55% 38% at 80% 0%,rgba(229,56,74,.13),transparent 70%),
+  radial-gradient(ellipse 50% 35% at 5% 35%,rgba(47,158,99,.10),transparent 70%)}
+.aurora span:nth-child(1){background:rgba(229,56,74,.12)}
+.aurora span:nth-child(2){background:rgba(47,158,99,.11)}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+
+.xmas-bar{position:relative;z-index:55;background:linear-gradient(90deg,#8f1c29,#c42d3f 45%,#1f6f48);border-bottom:1px solid rgba(255,255,255,.14)}
+.xmas-bar-inner{max-width:var(--maxw);margin:0 auto;padding:12px 24px 14px;display:flex;align-items:center;justify-content:center;gap:8px 22px;flex-wrap:wrap;font-size:14px;text-align:center}
+.xmas-badge{font-weight:800;letter-spacing:.06em;font-size:12px;background:rgba(0,0,0,.3);padding:4px 11px;border-radius:999px}
+.xmas-msg b{color:#fff}
+.xcount{font-variant-numeric:tabular-nums;font-weight:700;color:var(--gold)}
+.xmas-link{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.55);transition:border-color .2s}
+.xmas-link:hover{border-color:#fff}
+
+.lights{position:absolute;left:0;right:0;bottom:-10px;height:14px;display:flex;justify-content:space-around;pointer-events:none;z-index:2}
+.lights::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;background:rgba(255,255,255,.22)}
+.lights i{position:relative;top:1px;width:8px;height:12px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--c);box-shadow:0 0 10px 2px var(--c)}
+.anim .lights i{animation:twinkle 2s ease-in-out infinite;animation-delay:calc(var(--k)*.27s)}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.3}}
+/* XMAS:END */
 </style>
 </head>
 <body>
 <div class="progress"></div>
 <div class="aurora"><span></span><span></span></div>
+<!-- XMAS:START banner -->
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="xmas-bar">
+  <div class="xmas-bar-inner">
+    <span class="xmas-badge">&#127876; CHRISTMAS SALE</span>
+    <span class="xmas-msg"><b>12 months for just $50</b> &mdash; Christmas only. The $50 plan ends January 1.</span>
+    <span class="xcount">Ends January 1</span>
+    <a href="index.html#pricing" class="xmas-link">Get the deal &rarr;</a>
+  </div>
+  <div class="lights" aria-hidden="true"></div>
+</div>
+<!-- XMAS:END -->
 
 <header class="nav">
   <div class="nav-inner">
@@ -250,6 +286,62 @@ footer{border-top:1px solid var(--line);margin-top:56px}
     els.forEach(function(el){io.observe(el)});
   }else{els.forEach(function(el){el.classList.add('in')})}
 })();
+</script>
+
+<script>
+/* XMAS:START js */
+(function(){
+  var anim=document.documentElement.classList.contains('anim');
+
+  /* string lights */
+  var L=document.querySelector('.lights');
+  function lights(){
+    if(!L)return;var n=Math.max(8,Math.floor(innerWidth/38)),cols=['#ff5a6a','#ffd166','#4ade80','#60a5fa'],h='';
+    for(var i=0;i<n;i++)h+='<i style="--c:'+cols[i%4]+';--k:'+i+'"></i>';
+    L.innerHTML=h;
+  }
+  lights();
+
+  /* countdown to Jan 1 */
+  var end=new Date(2027,0,1,0,0,0).getTime();
+  function pad(n){return n<10?'0'+n:''+n}
+  function tick(){
+    var ms=end-Date.now(),els=document.querySelectorAll('.xcount'),t;
+    if(ms<=0){t='Sale ended';els.forEach(function(e){e.textContent=t});return false}
+    var s=Math.floor(ms/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);
+    t=d+'d '+pad(h)+'h '+pad(m)+'m '+pad(s%60)+'s';
+    els.forEach(function(e){e.textContent=t});return true;
+  }
+  if(tick())setInterval(tick,1000);
+
+  /* snowfall */
+  var c=document.getElementById('snow');if(!c)return;
+  var ctx=c.getContext('2d'),dpr=Math.min(window.devicePixelRatio||1,2),W,H,flakes=[],raf=0;
+  function size(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+  function make(){
+    var n=Math.round(Math.min(W/9,160));flakes=[];
+    for(var i=0;i<n;i++){var z=Math.random();
+      flakes.push({x:Math.random()*W,y:Math.random()*H,r:.9+z*2.6,v:.35+z*1.1,d:Math.random()*6.28,s:.4+Math.random()*.8,o:.3+z*.6});}
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);ctx.fillStyle='#fff';
+    for(var i=0;i<flakes.length;i++){var f=flakes[i];ctx.globalAlpha=f.o;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fill()}
+  }
+  function step(t){
+    var wind=Math.sin(t/6000)*.35;
+    for(var i=0;i<flakes.length;i++){
+      var f=flakes[i];f.y+=f.v;f.x+=Math.sin(t/1500*f.s+f.d)*.35*f.s+wind*f.r*.3;
+      if(f.y>H+6){f.y=-6;f.x=Math.random()*W}
+      if(f.x>W+6)f.x=-6;else if(f.x<-6)f.x=W+6;
+    }
+    draw();raf=requestAnimationFrame(step);
+  }
+  function start(){cancelAnimationFrame(raf);if(anim&&!document.hidden)raf=requestAnimationFrame(step);else draw()}
+  size();make();start();
+  var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){size();make();lights();start()},150)});
+  document.addEventListener('visibilitychange',start);
+})();
+/* XMAS:END js */
 </script>
 </body>
 </html>
